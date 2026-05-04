@@ -18,6 +18,23 @@ app.get('/livros', async (req, res) => {
 });
 
 // =======================================
+// ROTA DE BUSCA FILTRADA
+// =======================================
+
+app.get('/livros/:id', async (req, res) => {
+
+    const { id } = req.params
+
+    try {
+        // Executamos a query SQL
+        const resultadoFiltrado = await pool.query('SELECT * FROM livros WHERE id = $1', [id]);
+        return res.json(resultadoFiltrado.rows);
+    } catch (err) {
+        return res.status(500).json({ erro: "Erro na busca filtrada do livro" });
+    }
+});
+
+// =======================================
 // ROTA DE CRIAÇÃO (CREATE)
 // =======================================
 app.post('/livros', async (req, res) => {
